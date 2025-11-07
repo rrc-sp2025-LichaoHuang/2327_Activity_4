@@ -89,3 +89,41 @@ class ContactList(QMainWindow):
         else:
             self.status_label.setText("Please enter a contact name and phone number.")
 
+
+    @Slot()
+    def __on_remove_contact(self):
+        """
+        Removes the selected contact from the table when the Remove Contact button is clicked.
+
+        Args:
+            None
+
+        Raises:s
+            None
+
+        Examples:
+            User selects a row and clicks Remove Contact.
+            A confirmation dialog appears asking for Yes/No.
+            Choosing Yes removes the row; choosing No cancels the action.
+        """
+        selected_row = self.contact_table.currentRow()
+
+        if selected_row >= 0:
+            name_item = self.contact_table.item(selected_row, 0)
+            name = name_item.text() if name_item else "(unknown)"
+
+            response = QMessageBox.question(
+                self,
+                "Remove Contact",
+                f"Are you sure you want to remove '{name}'?",
+                QMessageBox.Yes | QMessageBox.No,
+                QMessageBox.No
+            )
+
+            if response == QMessageBox.Yes:
+                self.contact_table.removeRow(selected_row)
+                self.status_label.setText(f"Removed contact: {name}")
+            else:
+                self.status_label.setText("Contact not removed.")
+        else:
+            self.status_label.setText("Please select a row to be removed.")
