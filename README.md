@@ -9,8 +9,12 @@ This activity will help to reinforce learning of the Module 4 concepts of:
 
 ## Author
 
-[Your name]
+[Lichao Huang]
 
 ## Additional Information
 
-[ Use this space to include additional information that may help in your learning. ]
+In this activity I Learned:
+
+- Connected button signals to slot methods for add and remove actions.
+- Implemented event handlers to insert and delete rows in a QTableWidget.
+- Used QMessageBox to confirm contact removal.

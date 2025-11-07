@@ -116,8 +116,7 @@ class ContactList(QMainWindow):
                 self,
                 "Remove Contact",
                 f"Are you sure you want to remove '{name}'?",
-                QMessageBox.Yes | QMessageBox.No,
-                QMessageBox.No
+                QMessageBox.Yes | QMessageBox.No
             )
 
             if response == QMessageBox.Yes:
